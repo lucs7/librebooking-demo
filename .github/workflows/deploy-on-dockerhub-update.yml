@@ -15,7 +15,7 @@ jobs:
     
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Set image variables
         id: vars
@@ -43,12 +43,11 @@ jobs:
           echo "RUN_ID=$RUN_ID" >> "$GITHUB_OUTPUT"
 
       - name: Download digest artifact
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           name: image-digest
           run-id: ${{ steps.find-run.outputs.RUN_ID }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ./artifact
         continue-on-error: true
 
       - name: Compare digests
@@ -87,8 +86,8 @@ jobs:
 
       - name: Upload digest artifact
         if: steps.compare.outputs.changed == 'true'
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
-          name: docker-digest
+          name: image-digest
           path: digest.txt
           retention-days: 90
