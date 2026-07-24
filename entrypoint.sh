@@ -118,18 +118,23 @@ if ! test -z "${LB_PATH}"; then
 fi
 
 echo "Starting MariaDB..."
-service mariadb start
+service mariadb start || true
 
 # Wait for MariaDB to become available
 echo "Waiting for MariaDB to be ready..."
-for i in {1..10}; do
+for i in {1..60}; do
   if mysqladmin ping --silent; then
     echo "MariaDB is ready."
     break
   fi
   echo "Waiting... ($i)"
-  sleep 0.2
+  sleep 1
 done
+
+if ! mysqladmin ping --silent; then
+  echo "ERROR: MariaDB did not become ready in time" >&2
+  exit 1
+fi
 
 RESET_MARKER="/setup/.initialized"
 RESET_AFTER_SECONDS="${RESET_AFTER_SECONDS:-3600}"
