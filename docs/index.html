@@ -82,6 +82,7 @@
       var PROBE_TIMEOUT_MS = 8000;
       var SLOW_NOTICE_AFTER_MS = 30000;
       var FALLBACK_LINK_AFTER_MS = 90000;
+      var MIN_DISPLAY_MS = 2000;
       var startTime = Date.now();
       var statusEl = document.getElementById('status');
       var fallbackEl = document.getElementById('fallback');
@@ -114,7 +115,10 @@
         updateStatus();
         probeOnce().then(function (ok) {
           if (ok) {
-            window.location.href = DEMO_URL;
+            var remaining = MIN_DISPLAY_MS - (Date.now() - startTime);
+            setTimeout(function () {
+              window.location.href = DEMO_URL;
+            }, Math.max(remaining, 0));
           } else {
             setTimeout(pollLoop, RETRY_DELAY_MS);
           }
