@@ -91,7 +91,7 @@
         if (elapsed < SLOW_NOTICE_AFTER_MS) {
           statusEl.textContent = 'Waking up the demo server…';
         } else {
-          statusEl.textContent = 'Still waking up — Fly.io free machines can take a bit longer to cold-start…';
+          statusEl.textContent = 'Still waking up — Fly.io cold-start can take up to 2 minutes…';
           if (elapsed >= FALLBACK_LINK_AFTER_MS) {
             fallbackEl.hidden = false;
           }
