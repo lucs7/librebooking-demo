@@ -5,34 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LibreBooking Demo</title>
 <style>
-  :root { color-scheme: light dark; }
+  :root {
+    color-scheme: light;
+    --primary: #2b6b6b;
+    --primary-hover: color-mix(in oklab, var(--primary) 80%, black);
+    --text-color: #1a2b30;
+    --bg-color: #f6f6f4;
+  }
   * { box-sizing: border-box; }
   html, body {
     height: 100%;
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: #0f172a;
-    color: #e2e8f0;
+    font-family: 'Hind', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
     display: flex;
     align-items: center;
     justify-content: center;
   }
   .card {
     text-align: center;
-    padding: 2rem;
+    padding: 2rem 2.5rem;
     max-width: 28rem;
+    background: #ffffff;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
   }
   h1 {
     font-size: 1.5rem;
     margin-bottom: 1.5rem;
     font-weight: 600;
+    color: var(--primary);
   }
   .spinner {
     width: 3rem;
     height: 3rem;
     margin: 0 auto 1.5rem;
-    border: 4px solid rgba(226, 232, 240, 0.2);
-    border-top-color: #38bdf8;
+    border: 4px solid color-mix(in oklab, var(--primary) 15%, white);
+    border-top-color: var(--primary);
     border-radius: 50%;
     animation: spin 1s linear infinite;
   }
@@ -41,7 +51,7 @@
   }
   #status {
     font-size: 1rem;
-    color: #94a3b8;
+    color: color-mix(in oklab, var(--text-color) 65%, white);
     min-height: 1.5em;
   }
   #fallback {
@@ -49,7 +59,10 @@
     font-size: 0.875rem;
   }
   #fallback a {
-    color: #38bdf8;
+    color: var(--primary);
+  }
+  #fallback a:hover {
+    color: var(--primary-hover);
   }
 </style>
 </head>
