@@ -2,7 +2,7 @@ name: Deploy on Docker Hub image update
 
 on:
   schedule:
-    - cron: "0 */2 * * *" # Every 2 hours
+    - cron: "0 2 * * *" # 2:00 AM UTC every day
   workflow_dispatch:
 
 jobs:
