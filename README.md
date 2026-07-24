@@ -4,6 +4,10 @@ Welcome to the **LibreBooking Demo**, a public, auto-resetting instance of [Libr
 
 This demo instance is ideal for evaluating the app without any setup on your machine.
 
+**Cold start notice:** the Fly.io machine stops when idle (`min_machines_running = 0`) and can take up to a minute to wake back up. Link people to the [warm-up landing page](https://lucs7.github.io/librebooking-demo/) (`docs/index.html`) instead of the raw demo URL — it polls the app in the background, shows a loading animation, and auto-redirects once it's ready.
+
+> **One-time setup:** GitHub Pages must be enabled for this to be live — repo Settings → Pages → source: `main` branch, `/docs` folder.
+
 ---
 
 ## 🔐 Login Credentials
