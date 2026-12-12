@@ -5,6 +5,10 @@ on:
     - cron: "0 2 * * *" # 2:00 AM UTC every day
   workflow_dispatch:
 
+permissions:
+  contents: read
+  actions: write # re-enable self so GitHub doesn't disable the schedule after 60 days of repo inactivity
+
 jobs:
   check-and-deploy:
     name: Check Docker image digest and deploy if updated
@@ -81,13 +85,16 @@ jobs:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
 
       - name: Save current digest
-        if: steps.compare.outputs.changed == 'true'
         run: echo "${{ steps.dockerhub.outputs.digest }}" > digest.txt
 
       - name: Upload digest artifact
-        if: steps.compare.outputs.changed == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: image-digest
           path: digest.txt
           retention-days: 90
+
+      - name: Keep scheduled workflow alive
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X PUT "/repos/${{ github.repository }}/actions/workflows/deploy-on-dockerhub-update.yml/enable"
